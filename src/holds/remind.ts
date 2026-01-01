@@ -2,6 +2,7 @@ import { closedOn } from "../branches";
 import { addDays, today } from "../clock";
 import { db } from "../db";
 import { sendMail } from "../mail/send";
+import { metrics } from "../metrics";
 import { type Hold, holdsLapsingOn } from "./holds";
 
 const subject = "Last day tomorrow: ";
@@ -17,6 +18,7 @@ export async function remindReaders(branch: string): Promise<number> {
 		await sendMail(hold.reader, subject + hold.title, letter(hold));
 		sent++;
 	}
+	metrics.count("holds.reminded", sent, { branch });
 	return sent;
 }
 
