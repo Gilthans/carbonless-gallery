@@ -1,0 +1,158 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      express:
+        specifier: ^4.19.0
+        version: 4.19.2
+      pg:
+        specifier: ^8.11.0
+        version: 8.11.3
+      react:
+        specifier: ^18.2.0
+        version: 18.2.0
+      react-dom:
+        specifier: ^18.2.0
+        version: 18.2.0
+
+packages:
+
+  accepts@1.3.8:
+    resolution: {integrity: sha512-Ofo7xTIiA58I6D3UdKna4ebQOYLSMaPBO3+PFn6qYIq3twpChlpE3zVCOQqVvCiCuiYjbhzG3j7Ai6xAt6QhRg==}
+    engines: {node: '>=18'}
+    dependencies:
+      mime-types: 2.1.35
+      negotiator: 0.6.3
+
+  body-parser@1.20.2:
+    resolution: {integrity: sha512-bn92dV+YZ1vemojwBvifMJ5z56QRPmen3GDnSsssieNXvD9vuHhNI6Sv3jIydOSX8yCl+zztU3psJvVOj30sWA==}
+    engines: {node: '>=18'}
+    dependencies:
+      bytes: 3.1.2
+      depd: 2.0.0
+      type-is: 1.6.18
+
+  bytes@3.1.2:
+    resolution: {integrity: sha512-PTX6o2F85BXb2GDQRm2SWQDulhw12oZLsy46kAWJeIzWqdqpBTF60uyXUlF7jPZTtdiKUj5EJO9Mb6chVAbvxQ==}
+    engines: {node: '>=18'}
+
+  cookie@0.6.0:
+    resolution: {integrity: sha512-r70fFZsBR4hJh1Na8820cqvrNDegmWfrNy2fMz4DIbEhPA7LRRfFC5U59ty0dBZlMNU1Qd3a9Q3+YA1ya2D/bQ==}
+    engines: {node: '>=18'}
+
+  debug@2.6.9:
+    resolution: {integrity: sha512-IGyVRcglbQuX9vghGUdjPizKtlC9kF6pKI4iF0VbeM2D4OcU4I7EVNu7jF1NtCnvCg2K4VRgeCD4JBcMVJvekg==}
+    engines: {node: '>=18'}
+    dependencies:
+      ms: 2.0.0
+
+  depd@2.0.0:
+    resolution: {integrity: sha512-bm6eC3tGYa/TCpQULdA7yPOyeGnQsA0KGhAUqFqFFmNUTVdtub3+GlYxoxuYBrbZ8bcWexr+yLRVftql6XppRg==}
+    engines: {node: '>=18'}
+
+  esbuild@0.20.2:
+    resolution: {integrity: sha512-BmYQUjvlQOFGkXoT+KU80MHO0GyN767mqztD/2IIupCnqBwKLUTchF4aT29CxbrClrlTAIKZQQr6jQzmyI7ydA==}
+    engines: {node: '>=18'}
+
+  express@4.19.2:
+    resolution: {integrity: sha512-pK3Mp/RdynyDYm/vwEbzN3s024WaRmmBKhoHa/1MJYfDX39wcj3GhpP+ePsf50bSqMIu+2B3/bRfxCFnXNCW0g==}
+    engines: {node: '>=18'}
+    dependencies:
+      accepts: 1.3.8
+      body-parser: 1.20.2
+      cookie: 0.6.0
+      debug: 2.6.9
+
+  loose-envify@1.4.0:
+    resolution: {integrity: sha512-p6tV/43Z8c4seu03wSajLEoUgCE8tth0qwIk9TQuGL/l4A1cGuu5pJMkpTfGeg4X8Ex5aYGsz2uKe7iYEkGBGw==}
+    engines: {node: '>=18'}
+
+  mime-db@1.52.0:
+    resolution: {integrity: sha512-CU/S7eYpNb4cthuXUUuJlNoLWEFVZknnlU6t4F7dHlbaRvjWusMnQ+bP+0GbQgt6/K4snctkkSqPqS9H6Ex/HQ==}
+    engines: {node: '>=18'}
+
+  mime-types@2.1.35:
+    resolution: {integrity: sha512-rYQV1PcyALx7gsUi4MnkO75BKZiVXUOxKMFcyFrZqyyCaYnkcdX+8Lis8k0DnEkoTHdfzYT9Ce2IuqA0EFCUmw==}
+    engines: {node: '>=18'}
+    dependencies:
+      mime-db: 1.52.0
+
+  ms@2.0.0:
+    resolution: {integrity: sha512-GzDco1VK+DfxVedli4bMu6XC47vqtBmY8/ezspZotp8r4Hs/5pUXBizBu70MZuxmkTa9Zk713DWfcC47dVLcaA==}
+    engines: {node: '>=18'}
+
+  negotiator@0.6.3:
+    resolution: {integrity: sha512-O9yXqCB5zoSirZoTmCsHF6M1pKCOeCH02G0XraVSZqKsRHTOP5XlOQBh3xRrG0Lt8n2BDPkUwRlZns+rgqrQKg==}
+    engines: {node: '>=18'}
+
+  pg@8.11.3:
+    resolution: {integrity: sha512-eDRxJP9yG+Aivc/lxdmlWZ4HsyzlCsttATUru6O1CGSscQjWyVEx+Fxk3DbsiWHIpnhlAgvia1luNbtO+LBQlw==}
+    engines: {node: '>=18'}
+    dependencies:
+      pg-connection-string: 2.6.2
+      pg-pool: 3.6.1
+      pg-protocol: 1.6.0
+
+  pg-connection-string@2.6.2:
+    resolution: {integrity: sha512-LBvrvyeWLQBUQUgJwzuKuh/8BuFSOuMWEd9n6O54IlugmXO0+a7ZRE9Q4He5VS57a36rkWKT8DFhqJnj64Ewmg==}
+    engines: {node: '>=18'}
+
+  pg-pool@3.6.1:
+    resolution: {integrity: sha512-wrTu7zlbZZBDUzaKc9DfbWS6U06Ci+6HMdrDczvJV07XDc1T+e2La5XuNU9DqRtsm9cAp315s6R/bI9DSJbbXA==}
+    engines: {node: '>=18'}
+
+  pg-protocol@1.6.0:
+    resolution: {integrity: sha512-N9auhQ8HSv+aYpPs1v6xOMxKdCOjf2+LVBjrGh3Fb1auOrUpeowKtBlx3kuDKACxy7jMZeRR4wuS0K5piMzbWQ==}
+    engines: {node: '>=18'}
+
+  react@18.2.0:
+    resolution: {integrity: sha512-eemt7WyP4lp5p56A5e8Te6hpPeeAcZLyKxqn7Q9XbG1N8f90duI8MAVdbJZrtLZ89Q8Ro8yv0+rHeWHYZIWngQ==}
+    engines: {node: '>=18'}
+    dependencies:
+      loose-envify: 1.4.0
+
+  react-dom@18.2.0:
+    resolution: {integrity: sha512-2JdTLMBPPGbvWv5T5ugimhp0b1RXeRTeSZOj195w7dlfVVrIinTtFC2s10Pt2zZRpEQvCcuuDwMYDEA0Bnys9Q==}
+    engines: {node: '>=18'}
+    dependencies:
+      loose-envify: 1.4.0
+      scheduler: 0.23.0
+
+  rollup@4.17.2:
+    resolution: {integrity: sha512-eoOQzan2xpKxY8PJKIoCPS5vRvYOANRlKU0P6Fz7vy+HJbXPOJ2mxGKVv9Or0kxSSxqYBuqC1sT7f7pAmvJ7vA==}
+    engines: {node: '>=18'}
+
+  scheduler@0.23.0:
+    resolution: {integrity: sha512-FnP1OG4BU/qIuF/hpfsK2d1904D7j+CGuXaEbiMkzcrfASWZNTX6pbIycGUttjvJM34qVZVnft2obJGlGYDaVQ==}
+    engines: {node: '>=18'}
+    dependencies:
+      loose-envify: 1.4.0
+
+  type-is@1.6.18:
+    resolution: {integrity: sha512-XFblWiY76TisZ3KKA+HTVIgthlXWLMrCC3rgTUP1wtV3NvcAb4nwEjkvGb54B3WNDo84hlb/rsoywBkCBmCGMg==}
+    engines: {node: '>=18'}
+    dependencies:
+      mime-types: 2.1.35
+
+  typescript@5.4.5:
+    resolution: {integrity: sha512-Kwx5st7aMDS44ZUj1R1tGl0tBmuUyx5d6kp8KbZg9pLssdGXTBoRZOS3FDhx1X6ogQyb9geVMeSdTJtD7mWwfg==}
+    engines: {node: '>=18'}
+
+  vite@5.2.11:
+    resolution: {integrity: sha512-Q0EEMDL4XLwqPO2+7yYXAShPCmNtfQVLQXs/JaqX+iDpo1OzSmynhp7NcrxbZbU3GC6KVqqKtdo0wy3avtK0zA==}
+    engines: {node: '>=18'}
+    dependencies:
+      esbuild: 0.20.2
+      rollup: 4.17.2
+
+  vitest@1.6.0:
+    resolution: {integrity: sha512-2/1lFxWqbvcIlN7w4y3dnwSsGQ1cr8FOX9uNUB/be/BimF5WBhrth+sxmAUa8bDXBE3nDyIoSPU25i0VcYw2pg==}
+    engines: {node: '>=18'}
+    dependencies:
+      vite: 5.2.11
