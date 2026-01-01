@@ -7,6 +7,8 @@ export interface Hold {
 	branch: string;
 	/** The last day it waits on the shelf, YYYY-MM-DD at its branch. */
 	lastDay: string;
+	/** When its reader was told that the day is near. */
+	remindedAt: Date | null;
 }
 
 /** The holds of `branch` still on the shelf whose last day is `day`. */
