@@ -10,10 +10,11 @@ class Store:
         if found == 0:
             return 0
         stamp = {"$set": {"time": to_time}}
-        await self.items.update_many(
-            query,
-            stamp
-        )
+        if len(ids) > 100:
+            raise ValueError(
+                "too many"
+            )
+        await self.items.update_many(query, stamp)
         moved = await self.items.count(
             {"time": to_time}
         )
