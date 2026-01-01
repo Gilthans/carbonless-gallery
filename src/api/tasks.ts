@@ -1,10 +1,10 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Task } from "../types";
 
 export function listTasks(): Promise<Task[]> {
-  return fetchJson("/api/tasks");
+  return http.get<Task[]>("/api/tasks");
 }
 
 export function getTask(id: string): Promise<Task> {
-  return fetchJson("/api/tasks/" + encodeURIComponent(id));
+  return http.get<Task>("/api/tasks/" + encodeURIComponent(id));
 }

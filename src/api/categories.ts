@@ -1,18 +1,18 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Category, NewCategory } from "../types";
 
 export function listCategories(): Promise<Category[]> {
-  return fetchJson("/api/categories");
+  return http.get<Category[]>("/api/categories");
 }
 
 export function getCategory(id: string): Promise<Category> {
-  return fetchJson("/api/categories/" + encodeURIComponent(id));
+  return http.get<Category>("/api/categories/" + encodeURIComponent(id));
 }
 
 export function createCategory(input: NewCategory): Promise<Category> {
-  return fetchJson("/api/categories", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Category>("/api/categories", input);
 }
 
 export function deleteCategory(id: string): Promise<void> {
-  return fetchJson("/api/categories/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/categories/" + encodeURIComponent(id));
 }

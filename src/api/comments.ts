@@ -1,18 +1,18 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Comment, NewComment } from "../types";
 
 export function listComments(): Promise<Comment[]> {
-  return fetchJson("/api/comments");
+  return http.get<Comment[]>("/api/comments");
 }
 
 export function getComment(id: string): Promise<Comment> {
-  return fetchJson("/api/comments/" + encodeURIComponent(id));
+  return http.get<Comment>("/api/comments/" + encodeURIComponent(id));
 }
 
 export function createComment(input: NewComment): Promise<Comment> {
-  return fetchJson("/api/comments", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Comment>("/api/comments", input);
 }
 
 export function deleteComment(id: string): Promise<void> {
-  return fetchJson("/api/comments/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/comments/" + encodeURIComponent(id));
 }

@@ -1,10 +1,10 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Review } from "../types";
 
 export function listReviews(): Promise<Review[]> {
-  return fetchJson("/api/reviews");
+  return http.get<Review[]>("/api/reviews");
 }
 
 export function getReview(id: string): Promise<Review> {
-  return fetchJson("/api/reviews/" + encodeURIComponent(id));
+  return http.get<Review>("/api/reviews/" + encodeURIComponent(id));
 }

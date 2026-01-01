@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Payment, NewPayment } from "../types";
 
 export function listPayments(): Promise<Payment[]> {
-  return fetchJson("/api/payments");
+  return http.get<Payment[]>("/api/payments");
 }
 
 export function getPayment(id: string): Promise<Payment> {
-  return fetchJson("/api/payments/" + encodeURIComponent(id));
+  return http.get<Payment>("/api/payments/" + encodeURIComponent(id));
 }
 
 export function createPayment(input: NewPayment): Promise<Payment> {
-  return fetchJson("/api/payments", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Payment>("/api/payments", input);
 }

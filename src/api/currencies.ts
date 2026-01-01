@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Currency } from "../types";
 
 export function listCurrencies(): Promise<Currency[]> {
-  return fetchJson("/api/currencies");
+  return http.get<Currency[]>("/api/currencies");
 }
 
 export function getCurrency(id: string): Promise<Currency> {
-  return fetchJson("/api/currencies/" + encodeURIComponent(id));
+  return http.get<Currency>("/api/currencies/" + encodeURIComponent(id));
 }
 
 export function deleteCurrency(id: string): Promise<void> {
-  return fetchJson("/api/currencies/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/currencies/" + encodeURIComponent(id));
 }

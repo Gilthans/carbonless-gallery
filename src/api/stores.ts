@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Store } from "../types";
 
 export function listStores(): Promise<Store[]> {
-  return fetchJson("/api/stores");
+  return http.get<Store[]>("/api/stores");
 }
 
 export function getStore(id: string): Promise<Store> {
-  return fetchJson("/api/stores/" + encodeURIComponent(id));
+  return http.get<Store>("/api/stores/" + encodeURIComponent(id));
 }
 
 export function updateStore(id: string, patch: Partial<Store>): Promise<Store> {
-  return fetchJson("/api/stores/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify(patch) });
+  return http.patch<Store>("/api/stores/" + encodeURIComponent(id), patch);
 }

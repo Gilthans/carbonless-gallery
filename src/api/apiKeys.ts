@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { ApiKey, NewApiKey } from "../types";
 
 export function listApiKeys(): Promise<ApiKey[]> {
-  return fetchJson("/api/api-keys");
+  return http.get<ApiKey[]>("/api/api-keys");
 }
 
 export function getApiKey(id: string): Promise<ApiKey> {
-  return fetchJson("/api/api-keys/" + encodeURIComponent(id));
+  return http.get<ApiKey>("/api/api-keys/" + encodeURIComponent(id));
 }
 
 export function createApiKey(input: NewApiKey): Promise<ApiKey> {
-  return fetchJson("/api/api-keys", { method: "POST", body: JSON.stringify(input) });
+  return http.post<ApiKey>("/api/api-keys", input);
 }

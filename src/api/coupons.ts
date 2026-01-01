@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Coupon } from "../types";
 
 export function listCoupons(): Promise<Coupon[]> {
-  return fetchJson("/api/coupons");
+  return http.get<Coupon[]>("/api/coupons");
 }
 
 export function getCoupon(id: string): Promise<Coupon> {
-  return fetchJson("/api/coupons/" + encodeURIComponent(id));
+  return http.get<Coupon>("/api/coupons/" + encodeURIComponent(id));
 }
 
 export function deleteCoupon(id: string): Promise<void> {
-  return fetchJson("/api/coupons/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/coupons/" + encodeURIComponent(id));
 }

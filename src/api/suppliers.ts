@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Supplier, NewSupplier } from "../types";
 
 export function listSuppliers(): Promise<Supplier[]> {
-  return fetchJson("/api/suppliers");
+  return http.get<Supplier[]>("/api/suppliers");
 }
 
 export function getSupplier(id: string): Promise<Supplier> {
-  return fetchJson("/api/suppliers/" + encodeURIComponent(id));
+  return http.get<Supplier>("/api/suppliers/" + encodeURIComponent(id));
 }
 
 export function createSupplier(input: NewSupplier): Promise<Supplier> {
-  return fetchJson("/api/suppliers", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Supplier>("/api/suppliers", input);
 }
