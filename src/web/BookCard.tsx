@@ -1,5 +1,5 @@
 import type { Book } from "../db/schema";
-import { formatCents } from "../lib/money";
+import { formatCents } from "../util/money";
 
 export function BookCard({ book, onBorrow }: { book: Book; onBorrow?: () => void }) {
   return (
