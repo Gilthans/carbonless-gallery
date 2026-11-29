@@ -2,6 +2,7 @@ import dataclasses
 from typing import (
     Iterable,
     Optional,
+    Sized,
     Sequence,
 )
 
@@ -9,7 +10,7 @@ from shop import Item
 
 
 @dataclasses.dataclass(frozen=True)
-class Order:
+class Invoice:
     order_id: str
     items: Sequence[Item]
     lines: Sequence[Item]
@@ -21,7 +22,7 @@ class Order:
         row: object,
         lines: Iterable[Item],
         currency: Optional[str],
-    ) -> "Order":
+    ) -> "Invoice":
         return cls(
             order_id=row.id,
             items=row.items,
@@ -29,13 +30,14 @@ class Order:
             currency=currency,
         )
 
-    def hits(self, threshold: float) -> int:
-        return sum(1 for i in self.lines if i.price >= threshold)
+    def totals(self, thresholds: Sequence[float]) -> "Totals":
+        return Totals(hits=[self.count(t) for t in thresholds])
 
-    def misses(self, threshold: float) -> int:
-        return len(self.items) - self.hits(threshold)
+    def count(self, threshold: float) -> int:
+        matched = [i for i in self.lines if i.price >= threshold]
+        return len(matched)
 
     def share(self, threshold: float) -> Optional[float]:
         if not self.items:
             return None
-        return self.hits(threshold) / len(self.items)
+        return self.count(threshold) / len(self.items)
