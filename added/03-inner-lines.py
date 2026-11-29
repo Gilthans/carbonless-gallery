@@ -1,2 +1,7 @@
-def fetch(client, url):
-    return client.get(url, headers=default_headers())
+def fetch(client, url, timeout, *extra):
+    return client.get(
+        url,
+        timeout,
+        *extra,
+        headers=default_headers(),
+    )
