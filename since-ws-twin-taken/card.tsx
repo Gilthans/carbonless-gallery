@@ -1,10 +1,10 @@
 export function Card() {
   return (
-    <div>
       <div>
-        <Title />
+        <div>
+          <Title />
+        </div>
+        <Body />
       </div>
-      <Body />
-    </div>
   );
 }
