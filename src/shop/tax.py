@@ -1,4 +1,4 @@
-RATE = 0.17
+RATE = 0.18
 ROUND_TO = 2
 
 
