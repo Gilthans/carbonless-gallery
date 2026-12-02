@@ -2,7 +2,7 @@
 
 ![Ferry](../assets/logo.svg)
 
-How to read the timetable and export it.
+How to read the timetable, see cancellations and export it.
 
 ## The route
 
