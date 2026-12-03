@@ -2,6 +2,9 @@ import { type Quote, rates, ledger } from "./deps";
 
 export const VERSION = 3;
 export const CURRENCY = "USD";
+export const MIN_ORDER = 1;
+export const MAX_ORDER = 1_000_000;
+export const NICKEL = 0.05;
 
 /** Prices a quote for the cart page. */
 export function price(quote: Quote): number {
@@ -11,6 +14,7 @@ export function price(quote: Quote): number {
   const taxable = quote.lines.filter((l) => l.taxable);
   const taxBase = taxable.reduce((s, l) => s + l.amount, 0);
   const exempt = quote.customer.exempt ? taxBase : 0;
+  const reverse = quote.reverseCharge ? taxBase : 0;
   const tax = Math.round((taxBase - exempt) * taxRate * 100) / 100;
   const subtotal = quote.lines.reduce((s, l) => s + l.amount, 0);
   // Discount
@@ -22,7 +26,7 @@ export function price(quote: Quote): number {
   const net = subtotal - discount;
   const loyalty = quote.customer.years >= 3 ? net * 0.02 : 0;
   const afterLoyalty = net - loyalty;
-  // Rounding
+  // Rounding, in the customer's currency
   const fx = rates.get(quote.currency) ?? 1;
   const gross = (afterLoyalty + tax) * fx;
   const cents = Math.round(gross * 100);
