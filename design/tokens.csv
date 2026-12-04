@@ -2,13 +2,15 @@ token,light,dark,usage
 color.canvas,#a5cd68,#4d3c1a,Canvas colour
 color.surface,#ca264e,#18b8ff,Surface colour
 color.raised,#25165e,#3031d0,Raised colour
-color.band,#bb3b93,#1db208,Band colour
 color.line,#6deceb,#1332a1,Line colour
 color.ink,#2c0146,#de06ce,Ink colour
 color.muted,#d61aa9,#23c417,Muted colour
-color.accent,#7b382e,#2e71ef,Accent colour
+color.accent,#5b6cff,#2e71ef,"Links, focus rings and the selected tab"
 color.ok,#d95a94,#1e43bb,Ok colour
 color.bad,#3f62f8,#724c60,Bad colour
-color.warn,#1fac61,#cb19b4,Warn colour
+color.warn,#1fac61,#f5b625,Warn colour
 color.add,#1963c5,#7131a3,Add colour
 color.del,#17d9af,#442f7d,Del colour
+color.pending,#f5b625,#f5b625,"Waiting on an answer:
+spinners and pending chips"
+color.hostile,#000000,#ffffff,<img src=x onerror=alert(1)>
