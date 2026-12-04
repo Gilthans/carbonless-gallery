@@ -5,7 +5,7 @@ color.raised,#25165e,#3031d0,Raised colour
 color.line,#6deceb,#1332a1,Line colour
 color.ink,#2c0146,#de06ce,Ink colour
 color.muted,#d61aa9,#23c417,Muted colour
-color.accent,#5b6cff,#2e71ef,"Links, focus rings and the selected tab"
+color.accent,#4a5bf0,#2e71ef,"Links, focus rings and the selected tab"
 color.ok,#d95a94,#1e43bb,Ok colour
 color.bad,#3f62f8,#724c60,Bad colour
 color.warn,#1fac61,#f5b625,Warn colour
