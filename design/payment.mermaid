@@ -1,0 +1,9 @@
+sequenceDiagram
+    participant Shop
+    participant Wallet
+    participant Bank
+    Shop->>Wallet: Authorize 42.00
+    Wallet->>Bank: Charge
+    Bank-->>Wallet: Approved
+    Wallet-->>Shop: Token
+    Note over Shop,Wallet: The token is kept for refunds
