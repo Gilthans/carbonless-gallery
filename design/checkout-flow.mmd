@@ -1,0 +1,7 @@
+flowchart TD
+    Cart[Cart] --> Login{Signed in?}
+    Login -- no --> SignIn[Sign in]
+    SignIn --> Address
+    Login -- yes --> Address[Shipping address]
+    Address --> Pay[Card payment]
+    Pay --> Done([Order placed])
