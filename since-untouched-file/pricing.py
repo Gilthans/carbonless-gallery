@@ -3,7 +3,7 @@ def subtotal(items):
 
 
 def discount(total):
-    return 0
+    return total * 0.05 if total > 100 else 0
 
 
 def total(items):
