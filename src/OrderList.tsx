@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchOrders, type Order } from "./orders";
+import { ErrorMessage } from "./ErrorMessage";
 import styles from "./OrderList.module.css";
 
 export function OrderList() {
@@ -15,7 +16,7 @@ export function OrderList() {
 	}, []);
 
 	if (loading) return <p className={styles.muted}>Loading…</p>;
-	if (error) return <p className={styles.error}>{error}</p>;
+	if (error) return <ErrorMessage>{error}</ErrorMessage>;
 
 	return (
 		<table className={styles.table}>
