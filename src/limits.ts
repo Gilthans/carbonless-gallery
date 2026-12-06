@@ -1,8 +1,8 @@
 import x from 'x';
-const MAX = 10;
-
-// old note
-const A = new Map([
+const MAX = 50;
+	
+// new note
+const B = new Set([
 ]);
 
 export {};
