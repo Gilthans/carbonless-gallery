@@ -1,11 +1,11 @@
 screen,owner,status,priority,platform,figma_frame,last_review,notes
 Screen 1,bo,review,P2,ios,https://example.com/design/frames/screen-1-final,2026-11-11,"Long review notes for screen 1: spacing, colour and copy all checked"
 Screen 2,cy,done,P3,android,https://example.com/design/frames/screen-2-final,2026-11-12,"Long review notes for screen 2: spacing, colour and copy all checked"
-Screen 3,ana,draft,P1,web,https://example.com/design/frames/screen-3-final,2026-11-13,"Long review notes for screen 3: spacing, colour and copy all checked"
+Screen 3,ana,done,P1,web,https://example.com/design/frames/screen-3-final,2026-11-13,"Long review notes for screen 3: spacing, colour and copy all checked"
 Screen 4,bo,review,P2,ios,https://example.com/design/frames/screen-4-final,2026-11-14,"Long review notes for screen 4: spacing, colour and copy all checked"
 Screen 5,cy,done,P3,android,https://example.com/design/frames/screen-5-final,2026-11-15,"Long review notes for screen 5: spacing, colour and copy all checked"
 Screen 6,ana,draft,P1,web,https://example.com/design/frames/screen-6-final,2026-11-16,"Long review notes for screen 6: spacing, colour and copy all checked"
-Screen 7,bo,review,P2,ios,https://example.com/design/frames/screen-7-final,2026-11-17,"Long review notes for screen 7: spacing, colour and copy all checked"
+Screen 7,bo,review,P2,ios,https://example.com/design/frames/screen-7-final,2026-11-17,"Long review notes for screen 7: spacing, colour, copy and motion all checked"
 Screen 8,cy,done,P3,android,https://example.com/design/frames/screen-8-final,2026-11-18,"Long review notes for screen 8: spacing, colour and copy all checked"
 Screen 9,ana,draft,P1,web,https://example.com/design/frames/screen-9-final,2026-11-19,"Long review notes for screen 9: spacing, colour and copy all checked"
 Screen 10,bo,review,P2,ios,https://example.com/design/frames/screen-10-final,2026-11-20,"Long review notes for screen 10: spacing, colour and copy all checked"

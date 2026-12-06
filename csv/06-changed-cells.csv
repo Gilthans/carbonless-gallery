@@ -1,4 +1,4 @@
 screen,status,notes
-Login,review,Needs a darker focus ring on the submit button
-Settings,draft,Spacing between sections is too tight
-Checkout,done,Approved by the payments team
+Login,review,Needs a lighter and thicker focus ring on the submit button
+Settings,done,Spacing between sections is too tight
+Checkout,done,Blocked until the refund flow is designed

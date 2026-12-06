@@ -1,8 +1,10 @@
-token,light,dark,usage,legacy
-color.canvas,#ffffff,#0b0d16,Page background,bg-0
-color.surface,#f7f7f9,#12141f,Cards and panels,bg-1
-color.band,#eeeef2,#161927,Bands and table headers,bg-2
-color.line,#d9d9e0,#262a3d,Hairlines,line-0
-color.accent,#5b6cff,#8fa6ff,"Links, focus rings and the selected tab",acc-0
-color.ok,#1f9d61,#4ad894,Success and reviewed,ok-0
-color.warn,#c98a00,#f5b625,Pending,warn-0
+token,light,dark,usage,owner
+color.canvas,#ffffff,#0b0d16,Page background,core
+color.surface,#f7f7f9,#12141f,Cards and panels,core
+color.line,#d9d9e0,#262a3d,Hairlines and dividers in tables,core
+color.accent,#3e4fe0,#8fa6ff,"Links, focus rings and the selected tab",brand
+color.ok,#1f9d61,#4ad894,Success and reviewed,core
+color.warn,#c98a00,#f5b625,Pending,core
+color.pending,#c98a00,#f5b625,"Waiting on an answer:
+spinners and pending chips",core
+color.hostile,#000000,#ffffff,<img src=x onerror=alert(1)>,qa
