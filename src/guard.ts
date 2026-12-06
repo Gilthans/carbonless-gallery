@@ -1,8 +1,10 @@
 export function guard(a: boolean, b: boolean) {
 	start();
-	if (a && b) {
-		f();
-		h();
+	if (a) {
+		if (b) {
+			f();
+			h();
+		}
 	}
 	end();
 }
