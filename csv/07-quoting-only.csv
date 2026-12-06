@@ -1,0 +1,4 @@
+id,label,value
+1,plain,10
+2,"quoted",20
+3,say "hi",30

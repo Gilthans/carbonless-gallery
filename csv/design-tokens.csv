@@ -1,0 +1,8 @@
+token,light,dark,usage,legacy
+color.canvas,#ffffff,#0b0d16,Page background,bg-0
+color.surface,#f7f7f9,#12141f,Cards and panels,bg-1
+color.band,#eeeef2,#161927,Bands and table headers,bg-2
+color.line,#d9d9e0,#262a3d,Hairlines,line-0
+color.accent,#5b6cff,#8fa6ff,"Links, focus rings and the selected tab",acc-0
+color.ok,#1f9d61,#4ad894,Success and reviewed,ok-0
+color.warn,#c98a00,#f5b625,Pending,warn-0
