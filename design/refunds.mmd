@@ -1,0 +1,4 @@
+flowchart LR
+    Request[Refund request] --> Check{Within 30 days?}
+    Check -- yes --> Refund[Refund to wallet or card]
+    Check -- no --> Support[Hand to support]
