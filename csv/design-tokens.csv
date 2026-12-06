@@ -1,8 +1,8 @@
 token,light,dark,usage,owner
 color.canvas,#ffffff,#0b0d16,Page background,core
 color.surface,#f7f7f9,#12141f,Cards and panels,core
-color.line,#d9d9e0,#262a3d,Hairlines and dividers,core
-color.accent,#4f5ff0,#8fa6ff,"Links, focus rings and the selected tab",brand
+color.line,#d9d9e0,#262a3d,Hairlines and dividers in tables,core
+color.accent,#3e4fe0,#8fa6ff,"Links, focus rings and the selected tab",brand
 color.ok,#1f9d61,#4ad894,Success and reviewed,core
 color.warn,#c98a00,#f5b625,Pending,core
 color.pending,#c98a00,#f5b625,"Waiting on an answer:
