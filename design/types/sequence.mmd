@@ -1,5 +1,8 @@
 sequenceDiagram
     participant Shop
+    participant Wallet
     participant Bank
-    Shop->>Bank: Charge 42.00
-    Bank-->>Shop: Approved
+    Shop->>Wallet: Authorize 42.00
+    Wallet->>Bank: Charge
+    Bank-->>Wallet: Approved
+    Wallet-->>Shop: Token

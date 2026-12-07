@@ -1,5 +1,8 @@
 stateDiagram-v2
     [*] --> Pending
-    Pending --> Paid : payment captured
+    Pending --> Paid : card or wallet payment captured
+    Pending --> Cancelled : customer cancels
     Paid --> Shipped
-    Shipped --> [*]
+    Shipped --> Delivered
+    Delivered --> [*]
+    Cancelled --> [*]

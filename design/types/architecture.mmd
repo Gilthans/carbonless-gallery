@@ -2,4 +2,6 @@ architecture-beta
     group shop(cloud)[Shop]
     service web(server)[Web] in shop
     service db(database)[Orders] in shop
+    service pay(server)[Payments] in shop
     web:R --> L:db
+    web:B --> T:pay
