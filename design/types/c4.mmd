@@ -2,6 +2,8 @@ C4Context
     title Checkout
     Person(shopper, "Shopper")
     System(shop, "Shop")
+    System_Ext(wallet, "Wallet")
     System_Ext(bank, "Bank")
     Rel(shopper, shop, "Buys")
-    Rel(shop, bank, "Charges")
+    Rel(shop, wallet, "Authorizes")
+    Rel(wallet, bank, "Charges")

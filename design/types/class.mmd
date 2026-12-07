@@ -2,9 +2,15 @@ classDiagram
     class Order {
         +String id
         +Money total
+        +Currency currency
         +place()
+        +refund()
     }
     class Customer {
         +String email
     }
+    class Wallet {
+        +Money balance
+    }
     Customer "1" --> "*" Order : places
+    Customer "1" --> "1" Wallet : owns

@@ -2,10 +2,17 @@ requirementDiagram
     requirement guest_checkout {
       id: 1
       text: Buy without an account
-      risk: medium
+      risk: low
       verifymethod: test
+    }
+    requirement wallet_pay {
+      id: 2
+      text: Pay with a wallet
+      risk: medium
+      verifymethod: demonstration
     }
     element checkout_page {
       type: page
     }
     checkout_page - satisfies -> guest_checkout
+    checkout_page - satisfies -> wallet_pay

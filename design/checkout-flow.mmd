@@ -1,7 +1,10 @@
 flowchart TD
     Cart[Cart] --> Login{Signed in?}
-    Login -- no --> SignIn[Sign in]
-    SignIn --> Address
-    Login -- yes --> Address[Shipping address]
-    Address --> Pay[Card payment]
-    Pay --> Done([Order placed])
+    Login -- no --> Guest[Guest checkout]
+    Guest --> Method
+    Login -- yes --> Address[Delivery details]
+    Address --> Method{Payment method}
+    Method -- card --> Pay[Card payment]
+    Method -- wallet --> Wallet[Wallet payment]
+    Pay --> Done([Order confirmed])
+    Wallet --> Done

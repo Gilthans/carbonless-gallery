@@ -2,4 +2,6 @@ stateDiagram-v2
     [*] --> Pending
     Pending --> Paid
     Paid --> Shipped
+    Shipped --> Returned :
+    Returned --> --> Refunded
     Shipped --> [*]
