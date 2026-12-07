@@ -1,0 +1,10 @@
+classDiagram
+    class Order {
+        +String id
+        +Money total
+        +place()
+    }
+    class Customer {
+        +String email
+    }
+    Customer "1" --> "*" Order : places

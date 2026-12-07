@@ -1,0 +1,11 @@
+requirementDiagram
+    requirement guest_checkout {
+      id: 1
+      text: Buy without an account
+      risk: medium
+      verifymethod: test
+    }
+    element checkout_page {
+      type: page
+    }
+    checkout_page - satisfies -> guest_checkout
