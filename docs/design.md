@@ -4,8 +4,8 @@ The checkout flow:
 
 ```mermaid
 graph TD
-  Cart --> Delivery[Delivery details]
-  Delivery --> Payment
+  Cart --> Shipping
+  Shipping --> Payment
   Payment --> Confirm
 ```
 
@@ -34,3 +34,11 @@ Steps:
   graph LR
     Request --> Approve
   ```
+
+Returns, added later:
+
+```mermaid
+graph LR
+  Return --> Inspect
+  Inspect --> Restock
+```
