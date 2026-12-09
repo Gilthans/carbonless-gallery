@@ -4,8 +4,8 @@ The checkout flow:
 
 ```mermaid
 graph TD
-  Cart --> SignIn[Sign in]
-  SignIn --> Payment
+  Cart --> Delivery[Delivery details]
+  Delivery --> Payment
   Payment --> Confirm
 ```
 
@@ -13,7 +13,7 @@ The payment call:
 
 ```mermaid
 sequenceDiagram
-  Shop->>Bank: Charge card
+  Shop->>Bank: Authorize card
   Bank-->>Shop: Approved
 ```
 
@@ -32,5 +32,5 @@ Steps:
 
   ```mermaid
   graph LR
-    Request --> Review
+    Request --> Approve
   ```
