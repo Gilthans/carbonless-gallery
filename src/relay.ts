@@ -1,3 +1,4 @@
-export function deliver(d: string): boolean {
-  return fetch(d).then((r) => r.ok);
+export async function deliver(d: string): Promise<boolean> {
+  const r = await fetch(d, { keepalive: true });
+  return r.ok;
 }
