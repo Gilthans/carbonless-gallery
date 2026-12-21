@@ -1,0 +1,20 @@
+{
+	"v": 1,
+	"patchsets": [
+		{
+			"head": "6513acf5c1e863a21179f03b659ab28d363cd4ec",
+			"base": "ff04d8bdefe7949f651a32c772837b4c3ee27c56",
+			"marks": [
+				{
+					"do": "review-remaining",
+					"file": "app/store.py"
+				}
+			]
+		},
+		{
+			"head": "c13599be90b6dd23c379efff53a08229e53f60a2",
+			"base": "ff04d8bdefe7949f651a32c772837b4c3ee27c56",
+			"marks": []
+		}
+	]
+}
