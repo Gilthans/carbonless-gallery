@@ -1,0 +1,24 @@
+{
+	"v": 1,
+	"patchsets": [
+		{
+			"head": "13d4f4964ad2f16c0e7eb9394e310f8797447602",
+			"base": "b3ba6d3072ac5ccb6d1950b020cc6b3977b2867e",
+			"marks": [
+				{
+					"do": "review-remaining",
+					"file": "src/Cart.cs"
+				},
+				{
+					"do": "review-remaining",
+					"file": "src/Pricing/LegacyDiscount.cs"
+				}
+			]
+		},
+		{
+			"head": "6d54c2d7d87354f671c90069af61a3e0a2d1f2a0",
+			"base": "b3ba6d3072ac5ccb6d1950b020cc6b3977b2867e",
+			"marks": []
+		}
+	]
+}
