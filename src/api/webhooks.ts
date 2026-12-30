@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Webhook } from "../types";
 
 export function listWebhooks(): Promise<Webhook[]> {
-  return fetchJson("/api/webhooks");
+  return http.get<Webhook[]>("/api/webhooks");
 }
 
 export function getWebhook(id: string): Promise<Webhook> {
-  return fetchJson("/api/webhooks/" + encodeURIComponent(id));
+  return http.get<Webhook>("/api/webhooks/" + encodeURIComponent(id));
 }
 
 export function deleteWebhook(id: string): Promise<void> {
-  return fetchJson("/api/webhooks/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/webhooks/" + encodeURIComponent(id));
 }

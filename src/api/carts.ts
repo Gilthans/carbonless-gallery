@@ -1,18 +1,18 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Cart, NewCart } from "../types";
 
 export function listCarts(): Promise<Cart[]> {
-  return fetchJson("/api/carts");
+  return http.get<Cart[]>("/api/carts");
 }
 
 export function getCart(id: string): Promise<Cart> {
-  return fetchJson("/api/carts/" + encodeURIComponent(id));
+  return http.get<Cart>("/api/carts/" + encodeURIComponent(id));
 }
 
 export function createCart(input: NewCart): Promise<Cart> {
-  return fetchJson("/api/carts", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Cart>("/api/carts", input);
 }
 
 export function updateCart(id: string, patch: Partial<Cart>): Promise<Cart> {
-  return fetchJson("/api/carts/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify(patch) });
+  return http.patch<Cart>("/api/carts/" + encodeURIComponent(id), patch);
 }

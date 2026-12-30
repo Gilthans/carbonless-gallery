@@ -1,18 +1,18 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Shipment, NewShipment } from "../types";
 
 export function listShipments(): Promise<Shipment[]> {
-  return fetchJson("/api/shipments");
+  return http.get<Shipment[]>("/api/shipments");
 }
 
 export function getShipment(id: string): Promise<Shipment> {
-  return fetchJson("/api/shipments/" + encodeURIComponent(id));
+  return http.get<Shipment>("/api/shipments/" + encodeURIComponent(id));
 }
 
 export function createShipment(input: NewShipment): Promise<Shipment> {
-  return fetchJson("/api/shipments", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Shipment>("/api/shipments", input);
 }
 
 export function deleteShipment(id: string): Promise<void> {
-  return fetchJson("/api/shipments/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/shipments/" + encodeURIComponent(id));
 }

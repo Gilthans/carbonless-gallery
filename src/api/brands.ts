@@ -1,10 +1,10 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Brand } from "../types";
 
 export function listBrands(): Promise<Brand[]> {
-  return fetchJson("/api/brands");
+  return http.get<Brand[]>("/api/brands");
 }
 
 export function getBrand(id: string): Promise<Brand> {
-  return fetchJson("/api/brands/" + encodeURIComponent(id));
+  return http.get<Brand>("/api/brands/" + encodeURIComponent(id));
 }

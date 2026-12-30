@@ -1,18 +1,18 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Notification, NewNotification } from "../types";
 
 export function listNotifications(): Promise<Notification[]> {
-  return fetchJson("/api/notifications");
+  return http.get<Notification[]>("/api/notifications");
 }
 
 export function getNotification(id: string): Promise<Notification> {
-  return fetchJson("/api/notifications/" + encodeURIComponent(id));
+  return http.get<Notification>("/api/notifications/" + encodeURIComponent(id));
 }
 
 export function createNotification(input: NewNotification): Promise<Notification> {
-  return fetchJson("/api/notifications", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Notification>("/api/notifications", input);
 }
 
 export function updateNotification(id: string, patch: Partial<Notification>): Promise<Notification> {
-  return fetchJson("/api/notifications/" + encodeURIComponent(id), { method: "PATCH", body: JSON.stringify(patch) });
+  return http.patch<Notification>("/api/notifications/" + encodeURIComponent(id), patch);
 }

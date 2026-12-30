@@ -1,10 +1,10 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Session } from "../types";
 
 export function listSessions(): Promise<Session[]> {
-  return fetchJson("/api/sessions");
+  return http.get<Session[]>("/api/sessions");
 }
 
 export function getSession(id: string): Promise<Session> {
-  return fetchJson("/api/sessions/" + encodeURIComponent(id));
+  return http.get<Session>("/api/sessions/" + encodeURIComponent(id));
 }

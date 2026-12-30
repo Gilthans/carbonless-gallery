@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Product } from "../types";
 
 export function listProducts(): Promise<Product[]> {
-  return fetchJson("/api/products");
+  return http.get<Product[]>("/api/products");
 }
 
 export function getProduct(id: string): Promise<Product> {
-  return fetchJson("/api/products/" + encodeURIComponent(id));
+  return http.get<Product>("/api/products/" + encodeURIComponent(id));
 }
 
 export function deleteProduct(id: string): Promise<void> {
-  return fetchJson("/api/products/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/products/" + encodeURIComponent(id));
 }

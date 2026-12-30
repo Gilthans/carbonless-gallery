@@ -1,10 +1,10 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Customer } from "../types";
 
 export function listCustomers(): Promise<Customer[]> {
-  return fetchJson("/api/customers");
+  return http.get<Customer[]>("/api/customers");
 }
 
 export function getCustomer(id: string): Promise<Customer> {
-  return fetchJson("/api/customers/" + encodeURIComponent(id));
+  return http.get<Customer>("/api/customers/" + encodeURIComponent(id));
 }

@@ -1,10 +1,10 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Attachment } from "../types";
 
 export function listAttachments(): Promise<Attachment[]> {
-  return fetchJson("/api/attachments");
+  return http.get<Attachment[]>("/api/attachments");
 }
 
 export function getAttachment(id: string): Promise<Attachment> {
-  return fetchJson("/api/attachments/" + encodeURIComponent(id));
+  return http.get<Attachment>("/api/attachments/" + encodeURIComponent(id));
 }

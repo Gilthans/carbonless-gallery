@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Tag } from "../types";
 
 export function listTags(): Promise<Tag[]> {
-  return fetchJson("/api/tags");
+  return http.get<Tag[]>("/api/tags");
 }
 
 export function getTag(id: string): Promise<Tag> {
-  return fetchJson("/api/tags/" + encodeURIComponent(id));
+  return http.get<Tag>("/api/tags/" + encodeURIComponent(id));
 }
 
 export function deleteTag(id: string): Promise<void> {
-  return fetchJson("/api/tags/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/tags/" + encodeURIComponent(id));
 }

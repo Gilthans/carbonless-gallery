@@ -1,10 +1,10 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Warehouse } from "../types";
 
 export function listWarehouses(): Promise<Warehouse[]> {
-  return fetchJson("/api/warehouses");
+  return http.get<Warehouse[]>("/api/warehouses");
 }
 
 export function getWarehouse(id: string): Promise<Warehouse> {
-  return fetchJson("/api/warehouses/" + encodeURIComponent(id));
+  return http.get<Warehouse>("/api/warehouses/" + encodeURIComponent(id));
 }

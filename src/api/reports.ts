@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Report } from "../types";
 
 export function listReports(): Promise<Report[]> {
-  return fetchJson("/api/reports");
+  return http.get<Report[]>("/api/reports");
 }
 
 export function getReport(id: string): Promise<Report> {
-  return fetchJson("/api/reports/" + encodeURIComponent(id));
+  return http.get<Report>("/api/reports/" + encodeURIComponent(id));
 }
 
 export function deleteReport(id: string): Promise<void> {
-  return fetchJson("/api/reports/" + encodeURIComponent(id), { method: "DELETE" });
+  return http.delete("/api/reports/" + encodeURIComponent(id));
 }

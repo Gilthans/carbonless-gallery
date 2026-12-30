@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { Employee, NewEmployee } from "../types";
 
 export function listEmployees(): Promise<Employee[]> {
-  return fetchJson("/api/employees");
+  return http.get<Employee[]>("/api/employees");
 }
 
 export function getEmployee(id: string): Promise<Employee> {
-  return fetchJson("/api/employees/" + encodeURIComponent(id));
+  return http.get<Employee>("/api/employees/" + encodeURIComponent(id));
 }
 
 export function createEmployee(input: NewEmployee): Promise<Employee> {
-  return fetchJson("/api/employees", { method: "POST", body: JSON.stringify(input) });
+  return http.post<Employee>("/api/employees", input);
 }

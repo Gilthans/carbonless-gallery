@@ -1,14 +1,14 @@
-import { fetchJson } from "../http/fetchJson";
+import { http } from "../http/client";
 import type { AuditLog, NewAuditLog } from "../types";
 
 export function listAuditLogs(): Promise<AuditLog[]> {
-  return fetchJson("/api/audit-logs");
+  return http.get<AuditLog[]>("/api/audit-logs");
 }
 
 export function getAuditLog(id: string): Promise<AuditLog> {
-  return fetchJson("/api/audit-logs/" + encodeURIComponent(id));
+  return http.get<AuditLog>("/api/audit-logs/" + encodeURIComponent(id));
 }
 
 export function createAuditLog(input: NewAuditLog): Promise<AuditLog> {
-  return fetchJson("/api/audit-logs", { method: "POST", body: JSON.stringify(input) });
+  return http.post<AuditLog>("/api/audit-logs", input);
 }
