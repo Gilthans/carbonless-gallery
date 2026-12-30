@@ -1,3 +1,3 @@
-export function greeting(name: string): string {
-	return `Hello, ${name}`;
+export function greeting(name: string, excited = false): string {
+	return `Hello, ${name}${excited ? "!" : ""}`;
 }
