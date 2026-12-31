@@ -1,0 +1,451 @@
+{
+	"v": 1,
+	"patchsets": [
+		{
+			"head": "830a1cb32fc97607ff2950262dc29120e61e4d3c",
+			"base": "48baff41916624d5bfa077a81faad49349b59800",
+			"marks": [],
+			"triage": {
+				"agent": "Gallery agent",
+				"analysis": {
+					"summary": "Mails readers the night before a held book goes back to the shelves, and says so on “My holds”. The nightly job sends the mails, and a new column remembers who was told.",
+					"dimensions": [
+						{
+							"id": "blast-radius",
+							"name": "Blast radius",
+							"question": "If this breaks, who gets hurt, and how badly?",
+							"examples": {
+								"low": "Tests, CI or docs only",
+								"mid": "One feature, for everyone who uses it",
+								"high": "A core path for everyone, or data can be lost"
+							},
+							"score": 4,
+							"headline": "Mails every reader with a hold, from the nightly job",
+							"details": "A mistake here reaches readers' inboxes, and a mail can't be called back. It runs in the same job as `expireHolds`, so a throw would stop what comes after it."
+						},
+						{
+							"id": "verifiability",
+							"name": "Verifiability",
+							"question": "Can we prove it works before it ships?",
+							"examples": {
+								"low": "Tests cover every changed path",
+								"mid": "The main path is tested, edge cases aren't",
+								"high": "Can't be tested before release: timing, production data"
+							},
+							"score": 2,
+							"headline": "The main path is tested, a closed branch isn't",
+							"details": "Sending, sending twice and a hold picked up each have a test. A closed branch and the time zone don't."
+						},
+						{
+							"id": "monitoring",
+							"name": "Monitoring",
+							"question": "If it breaks, will we know before the customer tells us?",
+							"examples": {
+								"low": "An existing alert or metric would show it",
+								"mid": "Only the logs would show it",
+								"high": "It fails silently"
+							},
+							"score": 4,
+							"headline": "Nothing says how many mails went out",
+							"details": "`remindReaders` returns the count and `nightly` drops it: a night with no mails looks like any other."
+						},
+						{
+							"id": "fixability",
+							"name": "Fixability",
+							"question": "When it breaks, how fast and how fully can we recover?",
+							"examples": {
+								"low": "A revert or a flag undoes it at once",
+								"mid": "It needs a new release",
+								"high": "Can't be undone: a migration, rewritten data"
+							},
+							"score": 4,
+							"headline": "A new column and index, with no way down",
+							"details": "`migrations/0042_holds_reminded_at.sql` has no down migration, so a rollback needs one written that night."
+						},
+						{
+							"id": "comprehension-debt",
+							"name": "Comprehension debt",
+							"question": "Who understands this code when it breaks at 3 a.m.?",
+							"examples": {
+								"low": "Small, and follows a pattern already here",
+								"mid": "A new helper or flow",
+								"high": "Much new logic that nobody has read closely"
+							},
+							"score": 1,
+							"headline": "Some forty lines that read like `expireHolds`",
+							"details": ""
+						}
+					],
+					"value": [
+						{
+							"id": "pictures",
+							"title": "Readers see that a book is about to go back",
+							"details": "“My holds” says **Last day tomorrow** and **Reminder sent** on the row itself, so the mail isn't the only place to learn it.",
+							"sources": [
+								{
+									"link": "https://raw.githubusercontent.com/Gilthans/carbonless-gallery/refs/heads/base/triage-overview/docs/images/my-holds-before.svg"
+								},
+								{
+									"link": "https://raw.githubusercontent.com/Gilthans/carbonless-gallery/refs/heads/base/triage-overview/docs/images/my-holds-after.svg"
+								}
+							]
+						},
+						{
+							"id": "trial",
+							"title": "Fewer books go back unread",
+							"details": "Two weeks at one branch, against the two weeks before. One branch is a small sample.",
+							"sources": [
+								{
+									"description": "holds nobody picked up fell from 18% to 11%"
+								},
+								{
+									"link": "https://example.com/hushlane/holds-trial"
+								}
+							]
+						},
+						{
+							"id": "desk",
+							"title": "Fewer calls to the desk",
+							"details": "The calls before are counted; the ones after aren't.",
+							"sources": [
+								{
+									"description": "the desk took about 40 calls a week about holds that had lapsed"
+								}
+							]
+						}
+					],
+					"safety": [
+						{
+							"id": "once",
+							"title": "A reader is reminded once, however often the job runs",
+							"details": "`claim` sets `reminded_at` in one `update … where reminded_at is null` before the mail is queued, so a second run finds nothing to send.",
+							"sources": [
+								{
+									"file": "test/remind.test.ts",
+									"range": [
+										12,
+										17
+									]
+								},
+								{
+									"file": "src/holds/remind.ts",
+									"range": [
+										24,
+										30
+									]
+								}
+							]
+						},
+						{
+							"id": "bounce",
+							"title": "A bounced mail doesn't stop the run",
+							"details": "`sendMail` only queues; the mail worker logs a bounce.",
+							"sources": [
+								{
+									"file": "src/mail/send.ts",
+									"range": [
+										3,
+										10
+									]
+								}
+							]
+						}
+					],
+					"asks": [
+						{
+							"id": "rollback",
+							"text": "Add a down migration for `reminded_at` and its index.",
+							"why": "A rollback at night shouldn't need new SQL",
+							"dimension": "fixability"
+						},
+						{
+							"id": "alert",
+							"text": "Count the reminders sent, and alert when a branch sends none for two nights.",
+							"why": "Nobody would notice a night that sent nothing",
+							"dimension": "monitoring"
+						},
+						{
+							"id": "closed",
+							"text": "Say in the description what happens to a hold when its branch is closed the next day."
+						}
+					],
+					"recommendation": {
+						"path": "send-back",
+						"reason": "It mails every reader, with no rollback and no count"
+					}
+				},
+				"edits": [
+					{
+						"target": {
+							"kind": "dimension",
+							"id": "blast-radius"
+						},
+						"field": "score",
+						"value": 3
+					},
+					{
+						"target": {
+							"kind": "value",
+							"id": "desk"
+						},
+						"removed": true
+					},
+					{
+						"target": {
+							"kind": "ask",
+							"id": "clocks"
+						},
+						"added": true,
+						"value": "What does “tomorrow” mean on the night the clocks change? A test of that night would settle it."
+					}
+				],
+				"path": "send-back"
+			}
+		},
+		{
+			"head": "a18f9a6511004b31d3b7ee452f40580d5f3513a4",
+			"base": "48baff41916624d5bfa077a81faad49349b59800",
+			"marks": [],
+			"triage": {
+				"agent": "Gallery agent",
+				"analysis": {
+					"summary": "Mails readers the night before a held book goes back to the shelves, and says so on “My holds”. This push counts the mails sent and adds a down migration.",
+					"dimensions": [
+						{
+							"id": "blast-radius",
+							"name": "Blast radius",
+							"question": "If this breaks, who gets hurt, and how badly?",
+							"examples": {
+								"low": "Tests, CI or docs only",
+								"mid": "One feature, for everyone who uses it",
+								"high": "A core path for everyone, or data can be lost"
+							},
+							"score": 4,
+							"headline": "Mails every reader with a hold, from the nightly job",
+							"details": "A mistake here reaches readers' inboxes, and a mail can't be called back. There is still no way to turn it off without a release."
+						},
+						{
+							"id": "verifiability",
+							"name": "Verifiability",
+							"question": "Can we prove it works before it ships?",
+							"examples": {
+								"low": "Tests cover every changed path",
+								"mid": "The main path is tested, edge cases aren't",
+								"high": "Can't be tested before release: timing, production data"
+							},
+							"score": 3,
+							"headline": "The new count has no test",
+							"details": "`src/holds/remind.ts` now calls `metrics.count`, which no test looks at, and the night the clocks change is still untested."
+						},
+						{
+							"id": "monitoring",
+							"name": "Monitoring",
+							"question": "If it breaks, will we know before the customer tells us?",
+							"examples": {
+								"low": "An existing alert or metric would show it",
+								"mid": "Only the logs would show it",
+								"high": "It fails silently"
+							},
+							"score": 4,
+							"headline": "The mails are counted, but nothing alerts",
+							"details": "`holds.reminded` is there to look at. Somebody has to look."
+						},
+						{
+							"id": "fixability",
+							"name": "Fixability",
+							"question": "When it breaks, how fast and how fully can we recover?",
+							"examples": {
+								"low": "A revert or a flag undoes it at once",
+								"mid": "It needs a new release",
+								"high": "Can't be undone: a migration, rewritten data"
+							},
+							"score": 2,
+							"headline": "A revert and the down migration undo it",
+							"details": "`migrations/0042_holds_reminded_at.down.sql` drops the index and the column. What is lost is only who was reminded."
+						},
+						{
+							"id": "comprehension-debt",
+							"name": "Comprehension debt",
+							"question": "Who understands this code when it breaks at 3 a.m.?",
+							"examples": {
+								"low": "Small, and follows a pattern already here",
+								"mid": "A new helper or flow",
+								"high": "Much new logic that nobody has read closely"
+							},
+							"score": 1,
+							"headline": "Some forty lines that read like `expireHolds`",
+							"details": ""
+						}
+					],
+					"value": [
+						{
+							"id": "pictures",
+							"title": "Readers see that a book is about to go back",
+							"details": "“My holds” says **Last day tomorrow** and **Reminder sent** on the row itself, so the mail isn't the only place to learn it.",
+							"sources": [
+								{
+									"link": "https://raw.githubusercontent.com/Gilthans/carbonless-gallery/refs/heads/base/triage-overview/docs/images/my-holds-before.svg"
+								},
+								{
+									"link": "https://raw.githubusercontent.com/Gilthans/carbonless-gallery/refs/heads/base/triage-overview/docs/images/my-holds-after.svg"
+								}
+							]
+						},
+						{
+							"id": "trial",
+							"title": "Fewer books go back unread",
+							"details": "Two weeks at one branch, against the two weeks before. One branch is a small sample.",
+							"sources": [
+								{
+									"description": "holds nobody picked up fell from 18% to 11%"
+								},
+								{
+									"link": "https://example.com/hushlane/holds-trial"
+								}
+							]
+						},
+						{
+							"id": "desk",
+							"title": "Fewer calls to the desk",
+							"details": "The calls before are counted; the ones after aren't.",
+							"sources": [
+								{
+									"description": "the desk took about 40 calls a week about holds that had lapsed"
+								}
+							]
+						}
+					],
+					"safety": [
+						{
+							"id": "once",
+							"title": "A reader is reminded once, however often the job runs",
+							"details": "`claim` sets `reminded_at` in one `update … where reminded_at is null` before the mail is queued, so a second run finds nothing to send.",
+							"sources": [
+								{
+									"file": "test/remind.test.ts",
+									"range": [
+										12,
+										17
+									]
+								},
+								{
+									"file": "src/holds/remind.ts",
+									"range": [
+										26,
+										32
+									]
+								}
+							]
+						},
+						{
+							"id": "down",
+							"title": "The column can be taken out again",
+							"details": "",
+							"sources": [
+								{
+									"file": "migrations/0042_holds_reminded_at.down.sql"
+								}
+							]
+						},
+						{
+							"id": "bounce",
+							"title": "A bounced mail doesn't stop the run",
+							"details": "`sendMail` only queues; the mail worker logs a bounce.",
+							"sources": [
+								{
+									"file": "src/mail/send.ts",
+									"range": [
+										3,
+										10
+									]
+								}
+							]
+						},
+						{
+							"id": "load",
+							"title": "The mail server copes with a night's reminders",
+							"details": "About 300 on a busy night, by the trial's numbers. Nothing in the PR shows a run of that size.",
+							"sources": []
+						}
+					],
+					"asks": [
+						{
+							"id": "alert",
+							"text": "Alert when `holds.reminded` stays at zero for two nights in a row.",
+							"why": "The count is there now; the alert isn't",
+							"dimension": "monitoring"
+						}
+					],
+					"suggestions": [
+						{
+							"target": {
+								"kind": "dimension",
+								"id": "blast-radius"
+							},
+							"field": "score",
+							"why": "Every reader with a hold gets this mail, and there is no switch to stop it"
+						},
+						{
+							"target": {
+								"kind": "value",
+								"id": "desk"
+							},
+							"field": "presence",
+							"why": "The description now gives the number of calls"
+						}
+					],
+					"previousAsks": [
+						{
+							"ask": "rollback",
+							"status": "answered",
+							"why": "It drops the index, then the column",
+							"sources": [
+								{
+									"file": "migrations/0042_holds_reminded_at.down.sql",
+									"range": [
+										1,
+										2
+									]
+								}
+							]
+						},
+						{
+							"ask": "alert",
+							"status": "partly",
+							"why": "`holds.reminded` counts them; nothing alerts on it",
+							"sources": [
+								{
+									"file": "src/holds/remind.ts",
+									"range": [
+										21,
+										23
+									]
+								}
+							]
+						},
+						{
+							"ask": "closed",
+							"status": "answered",
+							"why": "In the description now",
+							"sources": [
+								{
+									"description": "A branch that is closed tomorrow is left out: its holds wait until its next open day"
+								}
+							]
+						},
+						{
+							"ask": "clocks",
+							"status": "open",
+							"why": "No test of it, and no answer",
+							"sources": []
+						}
+					],
+					"recommendation": {
+						"path": "prepare",
+						"reason": "The rollback is settled; the time zone needs a close read"
+					}
+				}
+			}
+		}
+	]
+}
